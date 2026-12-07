@@ -1,0 +1,1006 @@
+{
+  "case_name": "AI_sample_CAD",
+  "real_image_name": "BG_00_TestImage.png",
+  "resolution": {
+    "width": 4032,
+    "height": 3024
+  },
+  "alignment": {
+    "method": "template_search",
+    "score_before": 0.5993,
+    "score_after": 0.6724,
+    "shift_px": [
+      -2.26,
+      -2.0
+    ],
+    "scale": 1.01
+  },
+  "summary": {
+    "overall_status": "FAIL",
+    "total_parts": 32,
+    "inspectable_parts": 14,
+    "PRESENT": 12,
+    "ABSENT": 2,
+    "UNCERTAIN": 0,
+    "OCCLUDED_IN_VIEW": 18
+  },
+  "parts": [
+    {
+      "stencil_value": 1,
+      "name": "side_cover",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 4439,
+      "cleaned_pixels": 2121,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=2121,r=1.0px)",
+      "bbox_xyxy": [
+        1462,
+        180,
+        2852,
+        2128
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 2,
+      "name": "box",
+      "node_id": 0,
+      "tier": "MACRO",
+      "status": "PRESENT",
+      "confidence": 0.711,
+      "visible_pixels": 2725776,
+      "cleaned_pixels": 2725776,
+      "max_inscribed_radius_px": 351.91,
+      "reason": "multi_signal_ensemble",
+      "bbox_xyxy": [
+        1243,
+        181,
+        3081,
+        2128
+      ],
+      "scores": {
+        "dinov2": 0.8944,
+        "sam2": 0.5467,
+        "edge": 0.6475
+      },
+      "diagnostics": {
+        "dinov2_sim_fg": 0.7997,
+        "dinov2_ring_spoof": 0.6073,
+        "dinov2_margin": 0.1924,
+        "dinov2_contrast_ratio": 0.7089,
+        "sam2_raw_score": 0.5467,
+        "sam2_iou": 0.8057,
+        "sam2_bf1": 0.1581,
+        "sam2_void_dampened": false,
+        "sam2_backend": "ultralytics_sam2",
+        "edge_dir_agree": 0.8352,
+        "edge_border_agree": 0.8352,
+        "edge_internal_agree": 0.882,
+        "edge_deep_core_px": 6,
+        "edge_unshared_ratio": 1.0,
+        "edge_grad_ratio": 0.0847
+      }
+    },
+    {
+      "stencil_value": 3,
+      "name": "slanted_plate",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 363,
+      "cleaned_pixels": 22,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=22,r=1.0px)",
+      "bbox_xyxy": [
+        1509,
+        1174,
+        2554,
+        2002
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 4,
+      "name": "small_washer_2",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 717,
+      "cleaned_pixels": 111,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=111,r=1.0px)",
+      "bbox_xyxy": [
+        1400,
+        948,
+        2941,
+        2056
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 5,
+      "name": "small_washer_1",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 538,
+      "cleaned_pixels": 134,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=134,r=1.0px)",
+      "bbox_xyxy": [
+        1509,
+        626,
+        2763,
+        1993
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 6,
+      "name": "large_washer_5",
+      "node_id": 0,
+      "tier": "MEDIUM",
+      "status": "PRESENT",
+      "confidence": 0.6126,
+      "visible_pixels": 14757,
+      "cleaned_pixels": 14212,
+      "max_inscribed_radius_px": 21.0,
+      "reason": "multi_signal_ensemble",
+      "bbox_xyxy": [
+        1509,
+        1902,
+        1744,
+        2062
+      ],
+      "scores": {
+        "dinov2": 0.7485,
+        "sam2": 0.3317,
+        "edge": 0.782
+      },
+      "diagnostics": {
+        "dinov2_sim_fg": 0.6278,
+        "dinov2_ring_spoof": 0.5111,
+        "dinov2_margin": 0.1168,
+        "dinov2_contrast_ratio": 0.9163,
+        "sam2_raw_score": 0.3317,
+        "sam2_iou": 0.3557,
+        "sam2_bf1": 0.2956,
+        "sam2_void_dampened": false,
+        "sam2_backend": "ultralytics_sam2",
+        "edge_dir_agree": 0.7809,
+        "edge_border_agree": 0.7809,
+        "edge_internal_agree": 0.0,
+        "edge_deep_core_px": 0,
+        "edge_unshared_ratio": 0.003,
+        "edge_grad_ratio": 0.7851
+      }
+    },
+    {
+      "stencil_value": 7,
+      "name": "large_washer_4",
+      "node_id": 0,
+      "tier": "MEDIUM",
+      "status": "PRESENT",
+      "confidence": 0.6573,
+      "visible_pixels": 25906,
+      "cleaned_pixels": 25658,
+      "max_inscribed_radius_px": 26.36,
+      "reason": "multi_signal_ensemble",
+      "bbox_xyxy": [
+        1395,
+        915,
+        1681,
+        1173
+      ],
+      "scores": {
+        "dinov2": 0.764,
+        "sam2": 0.4294,
+        "edge": 0.7985
+      },
+      "diagnostics": {
+        "dinov2_sim_fg": 0.6653,
+        "dinov2_ring_spoof": 0.5534,
+        "dinov2_margin": 0.1119,
+        "dinov2_contrast_ratio": 0.7638,
+        "sam2_raw_score": 0.4294,
+        "sam2_iou": 0.3585,
+        "sam2_bf1": 0.5359,
+        "sam2_void_dampened": false,
+        "sam2_backend": "ultralytics_sam2",
+        "edge_dir_agree": 0.778,
+        "edge_border_agree": 0.778,
+        "edge_internal_agree": 0.0,
+        "edge_deep_core_px": 0,
+        "edge_unshared_ratio": 0.022,
+        "edge_grad_ratio": 0.8601
+      }
+    },
+    {
+      "stencil_value": 8,
+      "name": "large_washer_3",
+      "node_id": 0,
+      "tier": "MEDIUM",
+      "status": "PRESENT",
+      "confidence": 0.622,
+      "visible_pixels": 12974,
+      "cleaned_pixels": 12734,
+      "max_inscribed_radius_px": 21.59,
+      "reason": "multi_signal_ensemble",
+      "bbox_xyxy": [
+        2555,
+        1856,
+        2785,
+        2031
+      ],
+      "scores": {
+        "dinov2": 0.8048,
+        "sam2": 0.2881,
+        "edge": 0.7982
+      },
+      "diagnostics": {
+        "dinov2_sim_fg": 0.6886,
+        "dinov2_ring_spoof": 0.5465,
+        "dinov2_margin": 0.142,
+        "dinov2_contrast_ratio": 0.7466,
+        "sam2_raw_score": 0.2881,
+        "sam2_iou": 0.2983,
+        "sam2_bf1": 0.2729,
+        "sam2_void_dampened": false,
+        "sam2_backend": "ultralytics_sam2",
+        "edge_dir_agree": 0.7902,
+        "edge_border_agree": 0.7902,
+        "edge_internal_agree": 0.0,
+        "edge_deep_core_px": 0,
+        "edge_unshared_ratio": 0.041,
+        "edge_grad_ratio": 0.8221
+      }
+    },
+    {
+      "stencil_value": 9,
+      "name": "large_washer_2",
+      "node_id": 0,
+      "tier": "MEDIUM",
+      "status": "PRESENT",
+      "confidence": 0.6987,
+      "visible_pixels": 17423,
+      "cleaned_pixels": 17292,
+      "max_inscribed_radius_px": 23.77,
+      "reason": "multi_signal_ensemble",
+      "bbox_xyxy": [
+        2037,
+        1434,
+        2289,
+        1644
+      ],
+      "scores": {
+        "dinov2": 0.838,
+        "sam2": 0.4099,
+        "edge": 0.8733
+      },
+      "diagnostics": {
+        "dinov2_sim_fg": 0.7225,
+        "dinov2_ring_spoof": 0.5899,
+        "dinov2_margin": 0.1326,
+        "dinov2_contrast_ratio": 0.7907,
+        "sam2_raw_score": 0.4099,
+        "sam2_iou": 0.3214,
+        "sam2_bf1": 0.5425,
+        "sam2_void_dampened": false,
+        "sam2_backend": "ultralytics_sam2",
+        "edge_dir_agree": 0.8586,
+        "edge_border_agree": 0.8586,
+        "edge_internal_agree": 0.0,
+        "edge_deep_core_px": 0,
+        "edge_unshared_ratio": 0.015,
+        "edge_grad_ratio": 0.9173
+      }
+    },
+    {
+      "stencil_value": 10,
+      "name": "large_washer_1",
+      "node_id": 0,
+      "tier": "MEDIUM",
+      "status": "ABSENT",
+      "confidence": 0.0876,
+      "visible_pixels": 24039,
+      "cleaned_pixels": 24039,
+      "max_inscribed_radius_px": 26.98,
+      "reason": "multi_signal_ensemble",
+      "bbox_xyxy": [
+        2661,
+        874,
+        2940,
+        1131
+      ],
+      "scores": {
+        "dinov2": 0.2335,
+        "sam2": 0.0,
+        "edge": 0.0195
+      },
+      "diagnostics": {
+        "dinov2_sim_fg": 0.2877,
+        "dinov2_ring_spoof": 0.3033,
+        "dinov2_margin": -0.0155,
+        "dinov2_contrast_ratio": 0.1912,
+        "sam2_raw_score": 0.0,
+        "sam2_iou": 0.0,
+        "sam2_bf1": 0.0,
+        "sam2_void_dampened": false,
+        "sam2_backend": "ultralytics_sam2",
+        "edge_dir_agree": 0.013,
+        "edge_border_agree": 0.013,
+        "edge_internal_agree": 0.0,
+        "edge_deep_core_px": 0,
+        "edge_unshared_ratio": 0.015,
+        "edge_grad_ratio": 0.0389
+      }
+    },
+    {
+      "stencil_value": 11,
+      "name": "M10_nuts_5",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 299,
+      "cleaned_pixels": 41,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=41,r=1.0px)",
+      "bbox_xyxy": [
+        1441,
+        1040,
+        1706,
+        2026
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 12,
+      "name": "M10_nuts_4",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 215,
+      "cleaned_pixels": 27,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=27,r=1.0px)",
+      "bbox_xyxy": [
+        2597,
+        626,
+        2641,
+        738
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 13,
+      "name": "M10_nuts_3",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 207,
+      "cleaned_pixels": 55,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=55,r=1.0px)",
+      "bbox_xyxy": [
+        1232,
+        901,
+        2850,
+        1122
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 14,
+      "name": "M10_nuts_2",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 74,
+      "cleaned_pixels": 4,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=4,r=1.0px)",
+      "bbox_xyxy": [
+        1564,
+        2075,
+        1567,
+        2077
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 15,
+      "name": "M10_nuts_1",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 108,
+      "cleaned_pixels": 4,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=4,r=1.0px)",
+      "bbox_xyxy": [
+        2709,
+        1897,
+        2712,
+        1898
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 16,
+      "name": "M8_nuts_3",
+      "node_id": 0,
+      "tier": "MEDIUM",
+      "status": "PRESENT",
+      "confidence": 0.6559,
+      "visible_pixels": 7092,
+      "cleaned_pixels": 6648,
+      "max_inscribed_radius_px": 29.38,
+      "reason": "multi_signal_ensemble",
+      "bbox_xyxy": [
+        2578,
+        627,
+        2650,
+        738
+      ],
+      "scores": {
+        "dinov2": 0.7228,
+        "sam2": 0.8248,
+        "edge": 0.3807
+      },
+      "diagnostics": {
+        "dinov2_sim_fg": 0.6767,
+        "dinov2_ring_spoof": 0.5762,
+        "dinov2_margin": 0.1005,
+        "dinov2_contrast_ratio": 0.3946,
+        "sam2_raw_score": 0.8248,
+        "sam2_iou": 0.8342,
+        "sam2_bf1": 0.8107,
+        "sam2_void_dampened": false,
+        "sam2_backend": "ultralytics_sam2",
+        "edge_dir_agree": 0.372,
+        "edge_border_agree": 0.6653,
+        "edge_internal_agree": 0.2743,
+        "edge_deep_core_px": 54,
+        "edge_unshared_ratio": 0.021,
+        "edge_grad_ratio": 0.4066
+      }
+    },
+    {
+      "stencil_value": 17,
+      "name": "M8_nuts_6",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 271,
+      "cleaned_pixels": 40,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=40,r=1.0px)",
+      "bbox_xyxy": [
+        2499,
+        654,
+        2878,
+        1122
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 18,
+      "name": "M8_nuts_5",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 117,
+      "cleaned_pixels": 6,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=6,r=1.0px)",
+      "bbox_xyxy": [
+        2868,
+        1101,
+        2872,
+        1106
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 19,
+      "name": "M8_nuts_4",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 85,
+      "cleaned_pixels": 3,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=3,r=1.0px)",
+      "bbox_xyxy": [
+        2144,
+        1481,
+        2146,
+        1481
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 20,
+      "name": "M8_nuts_1",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 399,
+      "cleaned_pixels": 91,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=91,r=1.0px)",
+      "bbox_xyxy": [
+        1441,
+        672,
+        2859,
+        1122
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 21,
+      "name": "M8_nuts_2",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 113,
+      "cleaned_pixels": 4,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=4,r=1.0px)",
+      "bbox_xyxy": [
+        1703,
+        2019,
+        1704,
+        2020
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 22,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.019",
+      "node_id": 0,
+      "tier": "MEDIUM",
+      "status": "PRESENT",
+      "confidence": 0.6522,
+      "visible_pixels": 20760,
+      "cleaned_pixels": 20760,
+      "max_inscribed_radius_px": 74.5,
+      "reason": "multi_signal_ensemble",
+      "bbox_xyxy": [
+        2591,
+        1888,
+        2765,
+        2048
+      ],
+      "scores": {
+        "dinov2": 0.6643,
+        "sam2": 0.5785,
+        "edge": 0.7243
+      },
+      "diagnostics": {
+        "dinov2_sim_fg": 0.575,
+        "dinov2_ring_spoof": 0.4654,
+        "dinov2_margin": 0.1096,
+        "dinov2_contrast_ratio": 0.6985,
+        "sam2_raw_score": 0.5785,
+        "sam2_iou": 0.6731,
+        "sam2_bf1": 0.4365,
+        "sam2_void_dampened": false,
+        "sam2_backend": "ultralytics_sam2",
+        "edge_dir_agree": 0.6323,
+        "edge_border_agree": 0.7429,
+        "edge_internal_agree": 0.5955,
+        "edge_deep_core_px": 123,
+        "edge_unshared_ratio": 0.0,
+        "edge_grad_ratio": 1.0
+      }
+    },
+    {
+      "stencil_value": 23,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.020",
+      "node_id": 0,
+      "tier": "MEDIUM",
+      "status": "PRESENT",
+      "confidence": 0.6044,
+      "visible_pixels": 25413,
+      "cleaned_pixels": 25413,
+      "max_inscribed_radius_px": 84.48,
+      "reason": "multi_signal_ensemble",
+      "bbox_xyxy": [
+        2077,
+        1472,
+        2258,
+        1655
+      ],
+      "scores": {
+        "dinov2": 0.6983,
+        "sam2": 0.4811,
+        "edge": 0.6386
+      },
+      "diagnostics": {
+        "dinov2_sim_fg": 0.5727,
+        "dinov2_ring_spoof": 0.4641,
+        "dinov2_margin": 0.1086,
+        "dinov2_contrast_ratio": 1.0,
+        "sam2_raw_score": 0.4811,
+        "sam2_iou": 0.575,
+        "sam2_bf1": 0.3402,
+        "sam2_void_dampened": false,
+        "sam2_backend": "ultralytics_sam2",
+        "edge_dir_agree": 0.5181,
+        "edge_border_agree": 0.7767,
+        "edge_internal_agree": 0.432,
+        "edge_deep_core_px": 127,
+        "edge_unshared_ratio": 0.0,
+        "edge_grad_ratio": 1.0
+      }
+    },
+    {
+      "stencil_value": 24,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.021",
+      "node_id": 0,
+      "tier": "MEDIUM",
+      "status": "ABSENT",
+      "confidence": 0.0788,
+      "visible_pixels": 31338,
+      "cleaned_pixels": 31257,
+      "max_inscribed_radius_px": 92.87,
+      "reason": "multi_signal_ensemble",
+      "bbox_xyxy": [
+        2701,
+        927,
+        2921,
+        1121
+      ],
+      "scores": {
+        "dinov2": 0.218,
+        "sam2": 0.0,
+        "edge": 0.0081
+      },
+      "diagnostics": {
+        "dinov2_sim_fg": 0.2467,
+        "dinov2_ring_spoof": 0.2346,
+        "dinov2_margin": 0.0121,
+        "dinov2_contrast_ratio": 0.2531,
+        "sam2_raw_score": 0.0,
+        "sam2_iou": 0.0,
+        "sam2_bf1": 0.0,
+        "sam2_void_dampened": true,
+        "sam2_backend": "ultralytics_sam2",
+        "edge_dir_agree": 0.0016,
+        "edge_border_agree": 0.0065,
+        "edge_internal_agree": 0.0,
+        "edge_deep_core_px": 85,
+        "edge_unshared_ratio": 0.0,
+        "edge_grad_ratio": 0.0277
+      }
+    },
+    {
+      "stencil_value": 25,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.017",
+      "node_id": 0,
+      "tier": "MEDIUM",
+      "status": "PRESENT",
+      "confidence": 0.679,
+      "visible_pixels": 32188,
+      "cleaned_pixels": 32188,
+      "max_inscribed_radius_px": 94.0,
+      "reason": "multi_signal_ensemble",
+      "bbox_xyxy": [
+        1441,
+        958,
+        1633,
+        1172
+      ],
+      "scores": {
+        "dinov2": 0.673,
+        "sam2": 0.5754,
+        "edge": 0.8068
+      },
+      "diagnostics": {
+        "dinov2_sim_fg": 0.5328,
+        "dinov2_ring_spoof": 0.4017,
+        "dinov2_margin": 0.1311,
+        "dinov2_contrast_ratio": 1.0,
+        "sam2_raw_score": 0.5754,
+        "sam2_iou": 0.7113,
+        "sam2_bf1": 0.3716,
+        "sam2_void_dampened": false,
+        "sam2_backend": "ultralytics_sam2",
+        "edge_dir_agree": 0.7424,
+        "edge_border_agree": 0.7424,
+        "edge_internal_agree": 0.9726,
+        "edge_deep_core_px": 20,
+        "edge_unshared_ratio": 0.0,
+        "edge_grad_ratio": 1.0
+      }
+    },
+    {
+      "stencil_value": 26,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.018",
+      "node_id": 0,
+      "tier": "MEDIUM",
+      "status": "PRESENT",
+      "confidence": 0.6033,
+      "visible_pixels": 20450,
+      "cleaned_pixels": 20450,
+      "max_inscribed_radius_px": 76.69,
+      "reason": "multi_signal_ensemble",
+      "bbox_xyxy": [
+        1547,
+        1937,
+        1705,
+        2097
+      ],
+      "scores": {
+        "dinov2": 0.5966,
+        "sam2": 0.4735,
+        "edge": 0.7626
+      },
+      "diagnostics": {
+        "dinov2_sim_fg": 0.513,
+        "dinov2_ring_spoof": 0.4229,
+        "dinov2_margin": 0.0901,
+        "dinov2_contrast_ratio": 0.755,
+        "sam2_raw_score": 0.4735,
+        "sam2_iou": 0.5986,
+        "sam2_bf1": 0.286,
+        "sam2_void_dampened": false,
+        "sam2_backend": "ultralytics_sam2",
+        "edge_dir_agree": 0.7162,
+        "edge_border_agree": 0.7187,
+        "edge_internal_agree": 0.7153,
+        "edge_deep_core_px": 236,
+        "edge_unshared_ratio": 0.0,
+        "edge_grad_ratio": 0.902
+      }
+    },
+    {
+      "stencil_value": 27,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.003",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "PRESENT",
+      "confidence": 0.6179,
+      "visible_pixels": 3151,
+      "cleaned_pixels": 3151,
+      "max_inscribed_radius_px": 13.98,
+      "reason": "multi_signal_ensemble",
+      "bbox_xyxy": [
+        1233,
+        884,
+        1268,
+        1016
+      ],
+      "scores": {
+        "dinov2": 0.6398,
+        "sam2": 0.6095,
+        "edge": 0.6079
+      },
+      "diagnostics": {
+        "dinov2_sim_fg": 0.53,
+        "dinov2_ring_spoof": 0.4458,
+        "dinov2_margin": 0.0842,
+        "dinov2_contrast_ratio": 1.0,
+        "sam2_raw_score": 0.6095,
+        "sam2_iou": 0.6054,
+        "sam2_bf1": 0.6156,
+        "sam2_void_dampened": false,
+        "sam2_backend": "ultralytics_sam2",
+        "edge_dir_agree": 0.5655,
+        "edge_border_agree": 0.6438,
+        "edge_internal_agree": 0.5394,
+        "edge_deep_core_px": 27,
+        "edge_unshared_ratio": 0.0,
+        "edge_grad_ratio": 0.7352
+      }
+    },
+    {
+      "stencil_value": 28,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.004",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 18,
+      "cleaned_pixels": 4,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=4,r=1.0px)",
+      "bbox_xyxy": [
+        2582,
+        652,
+        2585,
+        653
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 29,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.001",
+      "node_id": 0,
+      "tier": "OCCLUDED_IN_VIEW",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 0,
+      "cleaned_pixels": 0,
+      "max_inscribed_radius_px": 0.0,
+      "reason": "zero_pixels_in_cad_view",
+      "bbox_xyxy": null,
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 30,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.002",
+      "node_id": 0,
+      "tier": "OCCLUDED_IN_VIEW",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 0,
+      "cleaned_pixels": 0,
+      "max_inscribed_radius_px": 0.0,
+      "reason": "zero_pixels_in_cad_view",
+      "bbox_xyxy": null,
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 31,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.027",
+      "node_id": 0,
+      "tier": "OCCLUDED_IN_VIEW",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 0,
+      "cleaned_pixels": 0,
+      "max_inscribed_radius_px": 0.0,
+      "reason": "zero_pixels_in_cad_view",
+      "bbox_xyxy": null,
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 32,
+      "name": "hex nut style 1 gradeab_iso-7_BRep_1.028",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "PRESENT",
+      "confidence": 0.8469,
+      "visible_pixels": 5720,
+      "cleaned_pixels": 5720,
+      "max_inscribed_radius_px": 28.98,
+      "reason": "multi_signal_ensemble",
+      "bbox_xyxy": [
+        2495,
+        653,
+        2592,
+        717
+      ],
+      "scores": {
+        "dinov2": 0.9084,
+        "sam2": 0.7377,
+        "edge": 0.8826
+      },
+      "diagnostics": {
+        "dinov2_sim_fg": 0.7769,
+        "dinov2_ring_spoof": 0.5552,
+        "dinov2_margin": 0.2216,
+        "dinov2_contrast_ratio": 0.6684,
+        "sam2_raw_score": 0.7377,
+        "sam2_iou": 0.774,
+        "sam2_bf1": 0.6832,
+        "sam2_void_dampened": false,
+        "sam2_backend": "ultralytics_sam2",
+        "edge_dir_agree": 0.8434,
+        "edge_border_agree": 0.6841,
+        "edge_internal_agree": 0.8965,
+        "edge_deep_core_px": 258,
+        "edge_unshared_ratio": 0.006,
+        "edge_grad_ratio": 1.0
+      }
+    }
+  ]
+}

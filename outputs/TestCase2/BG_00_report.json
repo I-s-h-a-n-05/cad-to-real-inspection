@@ -1,0 +1,875 @@
+{
+  "case_name": "TestCase2",
+  "real_image_name": "BG_00.png",
+  "resolution": {
+    "width": 2902,
+    "height": 2176
+  },
+  "alignment": {
+    "method": "template_search",
+    "score_before": 0.514,
+    "score_after": 0.6682,
+    "shift_px": [
+      0.05,
+      2.07
+    ],
+    "scale": 0.99
+  },
+  "summary": {
+    "overall_status": "FAIL",
+    "total_parts": 32,
+    "inspectable_parts": 8,
+    "PRESENT": 5,
+    "ABSENT": 1,
+    "UNCERTAIN": 2,
+    "OCCLUDED_IN_VIEW": 24
+  },
+  "parts": [
+    {
+      "stencil_value": 1,
+      "name": "Side cover 2",
+      "node_id": 0,
+      "tier": "OCCLUDED_IN_VIEW",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 0,
+      "cleaned_pixels": 0,
+      "max_inscribed_radius_px": 0.0,
+      "reason": "zero_pixels_in_cad_view",
+      "bbox_xyxy": null,
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 2,
+      "name": "Side cover-1",
+      "node_id": 0,
+      "tier": "MACRO",
+      "status": "PRESENT",
+      "confidence": 0.6881,
+      "visible_pixels": 532763,
+      "cleaned_pixels": 532763,
+      "max_inscribed_radius_px": 342.0,
+      "reason": "multi_signal_ensemble",
+      "bbox_xyxy": [
+        1042,
+        627,
+        1909,
+        1317
+      ],
+      "scores": {
+        "dinov2": 0.6105,
+        "sam2": 0.7581,
+        "edge": 0.7144
+      },
+      "diagnostics": {
+        "dinov2_sim_fg": 0.4778,
+        "dinov2_ring_spoof": 0.299,
+        "dinov2_margin": 0.1788,
+        "dinov2_contrast_ratio": 0.6858,
+        "sam2_raw_score": 0.7581,
+        "sam2_iou": 0.9202,
+        "sam2_bf1": 0.5149,
+        "sam2_void_dampened": false,
+        "sam2_backend": "ultralytics_sam2",
+        "edge_dir_agree": 0.9249,
+        "edge_border_agree": 0.9249,
+        "edge_internal_agree": 0.0,
+        "edge_deep_core_px": 0,
+        "edge_unshared_ratio": 1.0,
+        "edge_grad_ratio": 0.0829
+      }
+    },
+    {
+      "stencil_value": 3,
+      "name": "Large_washer-2",
+      "node_id": 0,
+      "tier": "OCCLUDED_IN_VIEW",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 0,
+      "cleaned_pixels": 0,
+      "max_inscribed_radius_px": 0.0,
+      "reason": "zero_pixels_in_cad_view",
+      "bbox_xyxy": null,
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 4,
+      "name": "Large_washer-3",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 40,
+      "cleaned_pixels": 15,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=15,r=1.0px)",
+      "bbox_xyxy": [
+        556,
+        1391,
+        594,
+        1465
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 5,
+      "name": "Large_washer-4",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 37,
+      "cleaned_pixels": 5,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=5,r=1.0px)",
+      "bbox_xyxy": [
+        513,
+        490,
+        513,
+        494
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 6,
+      "name": "Large_washer-5",
+      "node_id": 0,
+      "tier": "OCCLUDED_IN_VIEW",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 0,
+      "cleaned_pixels": 0,
+      "max_inscribed_radius_px": 0.0,
+      "reason": "zero_pixels_in_cad_view",
+      "bbox_xyxy": null,
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 7,
+      "name": "Large_washer-1",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 57,
+      "cleaned_pixels": 17,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=17,r=1.0px)",
+      "bbox_xyxy": [
+        556,
+        1396,
+        556,
+        1415
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 8,
+      "name": "Small_Washer_2",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 1472,
+      "cleaned_pixels": 1128,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=1128,r=1.0px)",
+      "bbox_xyxy": [
+        543,
+        297,
+        2308,
+        1606
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 9,
+      "name": "Small_Washer_1",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 990,
+      "cleaned_pixels": 748,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=748,r=1.0px)",
+      "bbox_xyxy": [
+        513,
+        420,
+        1909,
+        1317
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 10,
+      "name": "Nuts_M10_5",
+      "node_id": 0,
+      "tier": "OCCLUDED_IN_VIEW",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 0,
+      "cleaned_pixels": 0,
+      "max_inscribed_radius_px": 0.0,
+      "reason": "zero_pixels_in_cad_view",
+      "bbox_xyxy": null,
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 11,
+      "name": "Nuts_M10_4",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 24,
+      "cleaned_pixels": 3,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=3,r=1.0px)",
+      "bbox_xyxy": [
+        556,
+        1406,
+        556,
+        1408
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 12,
+      "name": "Nuts_M10_3",
+      "node_id": 0,
+      "tier": "OCCLUDED_IN_VIEW",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 0,
+      "cleaned_pixels": 0,
+      "max_inscribed_radius_px": 0.0,
+      "reason": "zero_pixels_in_cad_view",
+      "bbox_xyxy": null,
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 13,
+      "name": "Nuts_M10_2",
+      "node_id": 0,
+      "tier": "OCCLUDED_IN_VIEW",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 0,
+      "cleaned_pixels": 0,
+      "max_inscribed_radius_px": 0.0,
+      "reason": "zero_pixels_in_cad_view",
+      "bbox_xyxy": null,
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 14,
+      "name": "Nuts_M10_1",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 59,
+      "cleaned_pixels": 30,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=30,r=1.0px)",
+      "bbox_xyxy": [
+        513,
+        420,
+        542,
+        485
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 15,
+      "name": "Bolts_M10_5",
+      "node_id": 0,
+      "tier": "MEDIUM",
+      "status": "PRESENT",
+      "confidence": 0.6292,
+      "visible_pixels": 4253,
+      "cleaned_pixels": 4044,
+      "max_inscribed_radius_px": 18.0,
+      "reason": "multi_signal_ensemble",
+      "bbox_xyxy": [
+        557,
+        1330,
+        593,
+        1464
+      ],
+      "scores": {
+        "dinov2": 0.5364,
+        "sam2": 0.7926,
+        "edge": 0.5467
+      },
+      "diagnostics": {
+        "dinov2_sim_fg": 0.4808,
+        "dinov2_ring_spoof": 0.4332,
+        "dinov2_margin": 0.0476,
+        "dinov2_contrast_ratio": 0.7521,
+        "sam2_raw_score": 0.7926,
+        "sam2_iou": 0.7974,
+        "sam2_bf1": 0.7854,
+        "sam2_void_dampened": false,
+        "sam2_backend": "ultralytics_sam2",
+        "edge_dir_agree": 0.584,
+        "edge_border_agree": 0.584,
+        "edge_internal_agree": 0.0676,
+        "edge_deep_core_px": 21,
+        "edge_unshared_ratio": 0.031,
+        "edge_grad_ratio": 0.435
+      }
+    },
+    {
+      "stencil_value": 16,
+      "name": "Bolts_M10_4",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 1702,
+      "cleaned_pixels": 1389,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=1389,r=1.0px)",
+      "bbox_xyxy": [
+        544,
+        297,
+        2362,
+        1606
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 17,
+      "name": "Bolts_M10_3",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 769,
+      "cleaned_pixels": 694,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=694,r=1.0px)",
+      "bbox_xyxy": [
+        1041,
+        626,
+        1910,
+        1318
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 18,
+      "name": "Bolts_M10_2",
+      "node_id": 0,
+      "tier": "OCCLUDED_IN_VIEW",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 0,
+      "cleaned_pixels": 0,
+      "max_inscribed_radius_px": 0.0,
+      "reason": "zero_pixels_in_cad_view",
+      "bbox_xyxy": null,
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 19,
+      "name": "Bolts_M10_1",
+      "node_id": 0,
+      "tier": "MEDIUM",
+      "status": "ABSENT",
+      "confidence": 0.2985,
+      "visible_pixels": 4716,
+      "cleaned_pixels": 4679,
+      "max_inscribed_radius_px": 19.0,
+      "reason": "multi_signal_ensemble",
+      "bbox_xyxy": [
+        514,
+        420,
+        554,
+        565
+      ],
+      "scores": {
+        "dinov2": 0.4169,
+        "sam2": 0.1054,
+        "edge": 0.3854
+      },
+      "diagnostics": {
+        "dinov2_sim_fg": 0.3454,
+        "dinov2_ring_spoof": 0.2714,
+        "dinov2_margin": 0.074,
+        "dinov2_contrast_ratio": 0.7421,
+        "sam2_raw_score": 0.5169,
+        "sam2_iou": 0.5201,
+        "sam2_bf1": 0.5122,
+        "sam2_void_dampened": true,
+        "sam2_backend": "ultralytics_sam2",
+        "edge_dir_agree": 0.2078,
+        "edge_border_agree": 0.5253,
+        "edge_internal_agree": 0.102,
+        "edge_deep_core_px": 25,
+        "edge_unshared_ratio": 0.011,
+        "edge_grad_ratio": 0.9181
+      }
+    },
+    {
+      "stencil_value": 20,
+      "name": "Nuts_M8_6",
+      "node_id": 0,
+      "tier": "OCCLUDED_IN_VIEW",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 0,
+      "cleaned_pixels": 0,
+      "max_inscribed_radius_px": 0.0,
+      "reason": "zero_pixels_in_cad_view",
+      "bbox_xyxy": null,
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 21,
+      "name": "Nuts_M8_5",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 63,
+      "cleaned_pixels": 16,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=16,r=1.0px)",
+      "bbox_xyxy": [
+        1084,
+        1198,
+        1197,
+        1258
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 22,
+      "name": "Nuts_M8_4",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 120,
+      "cleaned_pixels": 64,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=64,r=1.0px)",
+      "bbox_xyxy": [
+        549,
+        441,
+        1867,
+        1243
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 23,
+      "name": "Nuts_M8_3",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 128,
+      "cleaned_pixels": 81,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=81,r=1.0px)",
+      "bbox_xyxy": [
+        589,
+        706,
+        1194,
+        1458
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 24,
+      "name": "Nuts_M8_2",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 2211,
+      "cleaned_pixels": 1799,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=1799,r=1.0px)",
+      "bbox_xyxy": [
+        544,
+        297,
+        2329,
+        1606
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 25,
+      "name": "Nuts_M8_1",
+      "node_id": 0,
+      "tier": "SMALL",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 29,
+      "cleaned_pixels": 25,
+      "max_inscribed_radius_px": 1.0,
+      "reason": "grazing_sliver_occluded(px=25,r=1.0px)",
+      "bbox_xyxy": [
+        549,
+        436,
+        554,
+        553
+      ],
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 26,
+      "name": "Bolts_M8_6",
+      "node_id": 0,
+      "tier": "OCCLUDED_IN_VIEW",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 0,
+      "cleaned_pixels": 0,
+      "max_inscribed_radius_px": 0.0,
+      "reason": "zero_pixels_in_cad_view",
+      "bbox_xyxy": null,
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 27,
+      "name": "Bolts_M8_5",
+      "node_id": 0,
+      "tier": "OCCLUDED_IN_VIEW",
+      "status": "OCCLUDED_IN_VIEW",
+      "confidence": 1.0,
+      "visible_pixels": 0,
+      "cleaned_pixels": 0,
+      "max_inscribed_radius_px": 0.0,
+      "reason": "zero_pixels_in_cad_view",
+      "bbox_xyxy": null,
+      "scores": {
+        "dinov2": null,
+        "sam2": null,
+        "edge": null
+      },
+      "diagnostics": {}
+    },
+    {
+      "stencil_value": 28,
+      "name": "Bolts_M8_4",
+      "node_id": 0,
+      "tier": "MEDIUM",
+      "status": "PRESENT",
+      "confidence": 0.7052,
+      "visible_pixels": 11664,
+      "cleaned_pixels": 11627,
+      "max_inscribed_radius_px": 57.0,
+      "reason": "multi_signal_ensemble",
+      "bbox_xyxy": [
+        1084,
+        1167,
+        1197,
+        1299
+      ],
+      "scores": {
+        "dinov2": 0.4625,
+        "sam2": 0.7572,
+        "edge": 0.9276
+      },
+      "diagnostics": {
+        "dinov2_sim_fg": 0.4309,
+        "dinov2_ring_spoof": 0.4668,
+        "dinov2_margin": -0.036,
+        "dinov2_contrast_ratio": 1.0,
+        "sam2_raw_score": 0.7572,
+        "sam2_iou": 0.8349,
+        "sam2_bf1": 0.6407,
+        "sam2_void_dampened": false,
+        "sam2_backend": "ultralytics_sam2",
+        "edge_dir_agree": 0.9034,
+        "edge_border_agree": 0.9034,
+        "edge_internal_agree": 0.0,
+        "edge_deep_core_px": 0,
+        "edge_unshared_ratio": 0.103,
+        "edge_grad_ratio": 1.0
+      }
+    },
+    {
+      "stencil_value": 29,
+      "name": "Bolts_M8_3",
+      "node_id": 0,
+      "tier": "MEDIUM",
+      "status": "PRESENT",
+      "confidence": 0.6909,
+      "visible_pixels": 11393,
+      "cleaned_pixels": 11356,
+      "max_inscribed_radius_px": 54.92,
+      "reason": "multi_signal_ensemble",
+      "bbox_xyxy": [
+        1750,
+        1164,
+        1867,
+        1293
+      ],
+      "scores": {
+        "dinov2": 0.5445,
+        "sam2": 0.6644,
+        "edge": 0.8925
+      },
+      "diagnostics": {
+        "dinov2_sim_fg": 0.4921,
+        "dinov2_ring_spoof": 0.4961,
+        "dinov2_margin": -0.004,
+        "dinov2_contrast_ratio": 1.0,
+        "sam2_raw_score": 0.6644,
+        "sam2_iou": 0.7613,
+        "sam2_bf1": 0.519,
+        "sam2_void_dampened": false,
+        "sam2_backend": "ultralytics_sam2",
+        "edge_dir_agree": 0.8566,
+        "edge_border_agree": 0.8566,
+        "edge_internal_agree": 0.0,
+        "edge_deep_core_px": 0,
+        "edge_unshared_ratio": 0.082,
+        "edge_grad_ratio": 1.0
+      }
+    },
+    {
+      "stencil_value": 30,
+      "name": "Bolts_M8_2",
+      "node_id": 0,
+      "tier": "MEDIUM",
+      "status": "UNCERTAIN",
+      "confidence": 0.5256,
+      "visible_pixels": 11897,
+      "cleaned_pixels": 11897,
+      "max_inscribed_radius_px": 57.53,
+      "reason": "multi_signal_ensemble",
+      "bbox_xyxy": [
+        1077,
+        656,
+        1194,
+        790
+      ],
+      "scores": {
+        "dinov2": 0.3992,
+        "sam2": 0.6633,
+        "edge": 0.5123
+      },
+      "diagnostics": {
+        "dinov2_sim_fg": 0.3647,
+        "dinov2_ring_spoof": 0.3597,
+        "dinov2_margin": 0.005,
+        "dinov2_contrast_ratio": 0.8056,
+        "sam2_raw_score": 0.6633,
+        "sam2_iou": 0.7655,
+        "sam2_bf1": 0.5101,
+        "sam2_void_dampened": false,
+        "sam2_backend": "ultralytics_sam2",
+        "edge_dir_agree": 0.5365,
+        "edge_border_agree": 0.5365,
+        "edge_internal_agree": 0.0,
+        "edge_deep_core_px": 0,
+        "edge_unshared_ratio": 0.041,
+        "edge_grad_ratio": 0.4396
+      }
+    },
+    {
+      "stencil_value": 31,
+      "name": "Bolts_M8_1",
+      "node_id": 0,
+      "tier": "MEDIUM",
+      "status": "UNCERTAIN",
+      "confidence": 0.4567,
+      "visible_pixels": 12119,
+      "cleaned_pixels": 12119,
+      "max_inscribed_radius_px": 57.72,
+      "reason": "multi_signal_ensemble",
+      "bbox_xyxy": [
+        1763,
+        663,
+        1884,
+        795
+      ],
+      "scores": {
+        "dinov2": 0.3335,
+        "sam2": 0.5456,
+        "edge": 0.4965
+      },
+      "diagnostics": {
+        "dinov2_sim_fg": 0.3397,
+        "dinov2_ring_spoof": 0.385,
+        "dinov2_margin": -0.0453,
+        "dinov2_contrast_ratio": 0.7409,
+        "sam2_raw_score": 0.5456,
+        "sam2_iou": 0.6939,
+        "sam2_bf1": 0.3232,
+        "sam2_void_dampened": false,
+        "sam2_backend": "ultralytics_sam2",
+        "edge_dir_agree": 0.4185,
+        "edge_border_agree": 0.4185,
+        "edge_internal_agree": 0.0,
+        "edge_deep_core_px": 0,
+        "edge_unshared_ratio": 0.011,
+        "edge_grad_ratio": 0.7308
+      }
+    },
+    {
+      "stencil_value": 32,
+      "name": "Box",
+      "node_id": 0,
+      "tier": "MACRO",
+      "status": "PRESENT",
+      "confidence": 0.7,
+      "visible_pixels": 1650222,
+      "cleaned_pixels": 1650222,
+      "max_inscribed_radius_px": 254.0,
+      "reason": "multi_signal_ensemble",
+      "bbox_xyxy": [
+        544,
+        297,
+        2362,
+        1606
+      ],
+      "scores": {
+        "dinov2": 0.7064,
+        "sam2": 0.6554,
+        "edge": 0.7522
+      },
+      "diagnostics": {
+        "dinov2_sim_fg": 0.6058,
+        "dinov2_ring_spoof": 0.502,
+        "dinov2_margin": 0.1039,
+        "dinov2_contrast_ratio": 0.8209,
+        "sam2_raw_score": 0.6554,
+        "sam2_iou": 0.72,
+        "sam2_bf1": 0.5586,
+        "sam2_void_dampened": false,
+        "sam2_backend": "ultralytics_sam2",
+        "edge_dir_agree": 0.9789,
+        "edge_border_agree": 0.9789,
+        "edge_internal_agree": 0.0,
+        "edge_deep_core_px": 0,
+        "edge_unshared_ratio": 1.0,
+        "edge_grad_ratio": 0.0723
+      }
+    }
+  ]
+}

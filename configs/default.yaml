@@ -1,0 +1,137 @@
+# =============================================================================
+# CAD-to-Real Automated Optical Inspection — Master Configuration
+# Tailored to EDA Ground Truth:
+#   - Case 1: 4032x3024 (FG/BG=4ch BGRA, Mask=3ch BGR with IDs in Red ch=2)
+#   - Case 2: 2902x2176 (FG/BG=4ch BGRA, Mask=3ch BGR with IDs in Red ch=2)
+# =============================================================================
+
+dataset:
+  fg_filename: "FG_00.png"
+  mask_filename: "Mask_00_00.bmp"
+  json_filename: "0000.json"
+  real_glob: "BG_00*.png"
+  stencil_channel: "R"          # Confirmed via EDA: B=0, G=0, R=StencilValue (BGR idx 2)
+  auto_channel_fallback: true   # Fallback to channel with max JSON-ID overlap if dataset changes
+
+schema:
+  min_visible_pixels: 1         # Parts with 0 px -> OCCLUDED_IN_VIEW (Case1 ID28=18px, Case2 ID11=24px)
+  min_component_pixels: 5       # Ignore <=4px stencil-bleed speckles when computing primary_bbox
+  component_area_ratio: 0.05    # Secondary components <5% of largest component are excluded from primary_bbox
+  tier_thresholds_pct:
+    macro_min_pct: 1.0          # >= 1.0% of image area -> MACRO (box, side_cover)
+    medium_min_pct: 0.05        # 0.05% - 1.0% -> MEDIUM (large washers, bolts, hex nuts)
+                                # < 0.05% -> SMALL (M8/M10 nuts, small washers)
+  adaptive_crop_padding:
+    MACRO: 1.35
+    MEDIUM: 2.0
+    SMALL: 2.8
+    min_crop_size_px: 96
+
+alignment:
+  prealigned_shift_threshold_px: 3.0
+  working_max_dim: 1024         # 4032x3024 -> 1024x768, 2902x2176 -> 1024x768
+  fast_path_skip_neural_score: 0.55  # Skip slow CPU LoFTR when coarse alignment already locks cleanly
+
+  # Foreground-masked blurred edge template search (fine local grid around 1.00)
+  template_search:
+    enabled: true
+    scale_factor: 0.25
+    scale_candidates: [0.98, 0.99, 1.00, 1.01, 1.02]
+    angle_candidates_deg: [-4.0, -2.0, 0.0, 2.0, 4.0]
+    edge_blur_sigma: 2.0
+    pad_fraction: 0.12
+
+  # Cross-domain feature matching (auto-runs if fast-path score < threshold)
+  feature_matching:
+    method: "auto"              # Options: "auto", "loftr", "sift", "none"
+    device: "auto"
+    loftr_pretrained: "outdoor"
+    sift_max_features: 4000
+    lowe_ratio: 0.78
+    min_inliers: 15
+    ransac_reproj_threshold: 4.0
+    ransac_confidence: 0.999
+    ransac_max_iters: 5000
+    min_scale_change: 0.45
+    max_scale_change: 2.20
+    max_perspective_norm: 0.0015
+
+  # Multi-scale lighting-invariant ECC refinement on Sobel gradient magnitude maps
+  ecc_refinement:
+    enabled: true
+    motion_model: "euclidean"   # Rigid (dx, dy, rot) prevents false 4% stretch onto shadows
+    pyramid_scales: [0.125, 0.25, 0.5]
+    max_iterations: 150
+    epsilon: 1.0e-5
+    grad_blur_ksize: 5
+    max_corner_drift_px: 30.0
+    min_scale_ratio: 0.97
+    max_scale_ratio: 1.03
+
+  # Orientation-aware tight Chamfer-Gaussian edge scoring
+  scoring:
+    eval_max_dim: 1024
+    canny_low: 40
+    canny_high: 120
+    distance_sigma_px: 2.0      # Tight 2px eval tolerance (~8 native px on Case 1)
+    orientation_weight: 0.65    # Blend: (1 - w) + w * cos^2(dtheta)
+    min_fg_in_bounds_ratio: 0.50
+    min_improvement_delta: 0.005
+# Reserved for Sprint 3 (Multi-Signal Presence Detector)
+detector:
+  # Occlusion & z-buffer grazing-sliver guard (prevents 1px seams from firing false ABSENT)
+  occlusion_guard:
+    min_inspectable_pixels: 90      # Cleaned component pixels below this -> OCCLUDED_IN_VIEW
+    min_inscribed_radius_px: 2.5    # Distance-transform peak < 2.5px -> 1-2px grazing seam
+
+  # Surrounding local background ring R_i = dilate(M_i) \ M_i
+  ring:
+    min_width_px: 8
+    max_width_px: 48
+    bbox_fraction: 0.18
+    gap_px: 2                       # Small gap between M_i and R_i to absorb 1-2px alignment jitter
+
+  # Signal 1: DINOv2 Dense Patch Similarity + Foreground-vs-Ring Contrast Margin
+  dinov2:
+    model_name: "dinov2_vits14"     # Fast default (~88MB); swap to "dinov2_vitb14" for larger ViT-B
+    input_size: 224                 # Must be multiple of 14 (224 or 280)
+    device: "auto"                  # "auto", "cuda", or "cpu"
+    sim_weight: 0.65                # Weight on aligned CAD-vs-Real foreground cosine similarity
+    margin_weight: 0.35             # Weight on foreground-vs-ring specificity margin
+
+  # Signal 2: Prompted Structural Segmentation (SAM 2.1 via Ultralytics, GrabCut fallback)
+  sam2:
+    backend: "auto"                 # "auto", "ultralytics", or "grabcut"
+    model_name: "sam2.1_t.pt"       # "sam2.1_t.pt" (~78MB, fast) or "sam2.1_b.pt" (~154MB)
+    device: "auto"
+    max_crop_dim: 512               # Downscale huge MACRO crops before SAM prompting
+    num_pos_points: 3               # Positive prompts on distance-transform peaks inside M_i
+    num_neg_points: 6               # Negative prompts around outer ring R_i (separates stacked washers/nuts)
+    iou_weight: 0.60
+    boundary_f1_weight: 0.40
+
+  # Signal 3: Orientation-Aware Structural Edge Agreement
+  edge:
+    max_crop_dim: 384               # Downscale only MACRO crops; keep SMALL fasteners native-res
+    search_radius_px: 2             # Local tolerance absorbing 1-2px alignment jitter
+    canny_low: 40
+    canny_high: 120
+    grad_energy_weight: 0.25        # Blend directional edge match (0.75) + internal gradient ratio (0.25)
+
+  # Tier-specific ensemble fusion weights (sum to 1.0)
+  weights:
+    MACRO:  { dinov2: 0.40, sam2: 0.35, edge: 0.25 }
+    MEDIUM: { dinov2: 0.35, sam2: 0.35, edge: 0.30 }
+    SMALL:  { dinov2: 0.30, sam2: 0.30, edge: 0.40 }
+
+  # Decision state thresholds (tune after inspecting debug mosaic)
+  thresholds:
+    present_min: 0.56
+    absent_max: 0.42
+
+# Reserved for Sprint 4 (Executive Visualization Palette — BGR)
+visualization:
+  dpi: 300
+  present_bgr: [80, 200, 120]
+  absent_bgr: [60, 60, 230]
+  uncertain_bgr: [0, 185, 255]

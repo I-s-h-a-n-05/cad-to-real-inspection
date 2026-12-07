@@ -1,0 +1,48 @@
+# ============================================================
+# Python, Virtual Environments & Test Caches
+# ============================================================
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# ============================================================
+# Downloaded Model Weights & Checkpoints (auto-fetched at runtime)
+# ============================================================
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+
+# ============================================================
+# Raw Sample Dataset Assets (Large Uncompressed BMPs & 12MP PNGs)
+# ============================================================
+/BG_00*.png
+/FG_00.png
+/Mask_00_00.bmp
+/Mask_00_00.json
+/0000.json
+/TestCase2/
+
+# ============================================================
+# Intermediate Debug Outputs (Keep final panels/JSON in outputs/)
+# ============================================================
+outputs/alignment_verify/
+outputs/alignment_debug/
+outputs/detector_debug/
+outputs/eda/
+
+# ============================================================
+# IDE, OS & Local Scratch Files
+# ============================================================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
