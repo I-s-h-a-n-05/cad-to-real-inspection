@@ -1,11 +1,11 @@
 """
 VIZGUARD AI — Cloud Showcase Command Center (Streamlit Community Cloud).
 
-Reads precomputed multi-signal inspection telemetry (`outputs/*/*_report.json`)
-and 300-DPI executive 3-panel renders (`*_inspection_panel.png`) with zero
-PyTorch/GPU memory overhead while supporting live threshold reclassification,
-interactive lens inspection, SVG signal gauges, confidence waterfall charts,
-and the Problem Statement 2 3D Metrology Architecture Explorer.
+Features full UI parity with the local command center:
+  - 60-FPS Interactive CAD-vs-Real X-Ray Split-Curtain & Auto-Sweep Laser Scanner
+  - 300-DPI 3-Panel Executive Report with 2.6x Forensic Loupe Magnifier
+  - Live Threshold Sliders (real-time PASS/FAIL verdict, KPI & Waterfall updates)
+  - Animated SVG Circular Signal Gauges + Confidence Waterfall + PS2 3D Explorer
 
 Local full-inference dashboard: `streamlit run app.py`
 Cloud showcase dashboard:       `streamlit run cloud/app_cloud.py`
@@ -213,7 +213,7 @@ section[data-testid="stSidebar"] {
 
 @st.cache_data(max_entries=32)
 def discover_reports() -> dict[str, dict[str, dict[str, Path]]]:
-    """Discover all precomputed JSON + 3-panel PNG pairs under outputs/."""
+    """Discover precomputed JSON, 3-panel PNG, and X-Ray CAD/Real JPEG assets under outputs/."""
     catalog: dict[str, dict[str, dict[str, Path]]] = {}
     if not OUTPUTS_DIR.exists():
         return catalog
@@ -223,8 +223,12 @@ def discover_reports() -> dict[str, dict[str, dict[str, Path]]]:
         entries: dict[str, dict[str, Path]] = {}
         for json_path in sorted(case_dir.glob("*_report.json")):
             stem = json_path.name.replace("_report.json", "")
-            panel_path = case_dir / f"{stem}_inspection_panel.png"
-            entries[stem] = {"json": json_path, "panel": panel_path}
+            entries[stem] = {
+                "json": json_path,
+                "panel": case_dir / f"{stem}_inspection_panel.png",
+                "xray_cad": case_dir / f"{stem}_xray_cad.jpg",
+                "xray_real": case_dir / f"{stem}_xray_real.jpg",
+            }
         if entries:
             catalog[case_dir.name] = entries
     return catalog
@@ -235,8 +239,8 @@ def load_json_report(path_str: str) -> dict[str, Any]:
     return json.loads(Path(path_str).read_text(encoding="utf-8"))
 
 
-@st.cache_data(max_entries=16)
-def load_image_b64(path_str: str) -> str:
+@st.cache_data(max_entries=24)
+def load_file_b64(path_str: str) -> str:
     return base64.b64encode(Path(path_str).read_bytes()).decode("ascii")
 
 
@@ -269,8 +273,8 @@ def reclassify_json_report(raw: dict[str, Any], present_min: float, absent_max: 
     return out
 
 
-def render_magnifier_viewer(panel_b64: str, title: str, verdict: str) -> None:
-    """Interactive HTML5 high-DPI loupe magnifier over the 3-panel executive inspection report."""
+def render_interactive_xray_scanner(cad_b64: str, real_b64: str, image_name: str, verdict: str) -> None:
+    """60-FPS Interactive CAD-vs-Real Split-Curtain & Auto-Sweep Laser Scanner."""
     template = """
     <!DOCTYPE html>
     <html>
@@ -278,35 +282,180 @@ def render_magnifier_viewer(panel_b64: str, title: str, verdict: str) -> None:
     <style>
       * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, sans-serif; }
       body { background: transparent; color: #E6EEF8; overflow: hidden; }
-      .frame {
+      .scanner-card {
         background: linear-gradient(145deg, rgba(13, 21, 38, 0.92), rgba(7, 11, 22, 0.96));
         border: 1px solid rgba(0, 229, 255, 0.28);
         border-radius: 16px;
-        padding: 12px 14px 14px 14px;
+        padding: 14px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.5);
       }
-      .bar {
-        display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
-        margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(148, 163, 184, 0.16);
+      .toolbar {
+        display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+        margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1px solid rgba(148, 163, 184, 0.16);
       }
-      .bar-title { font-family: monospace; font-size: 12.5px; font-weight: 700; color: #00E5FF; letter-spacing: 0.08em; }
-      .bar-hint { font-size: 11.5px; color: #94A3B8; font-family: monospace; }
+      .tb-left { display: flex; align-items: center; gap: 10px; }
+      .tb-title { font-family: monospace; font-size: 13px; font-weight: 700; color: #00E5FF; letter-spacing: 0.08em; }
+      .tb-sub { font-size: 12px; color: #94A3B8; }
+      .controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+      .btn {
+        cursor: pointer; border: 1px solid rgba(0, 229, 255, 0.4);
+        background: rgba(0, 229, 255, 0.12); color: #E0F2FE;
+        font-size: 12px; font-weight: 600; padding: 6px 12px; border-radius: 8px;
+        transition: all 0.2s ease;
+      }
+      .btn:hover { background: rgba(0, 229, 255, 0.24); box-shadow: 0 0 14px rgba(0, 229, 255, 0.35); }
+      .btn.active { background: #00E5FF; color: #04101D; font-weight: 800; box-shadow: 0 0 18px rgba(0, 229, 255, 0.65); }
+      .slider-wrap { display: flex; align-items: center; gap: 7px; font-size: 11px; font-family: monospace; color: #CBD5E1; }
+      input[type=range] { accent-color: #00E5FF; width: 105px; cursor: pointer; }
+
       .stage {
-        position: relative; width: 100%; border-radius: 10px; overflow: hidden;
-        cursor: crosshair; background: #0B1120; border: 1px solid rgba(0, 229, 255, 0.2);
+        position: relative; width: 100%; height: 490px; border-radius: 12px;
+        overflow: hidden; background: #040710; border: 1px solid rgba(0, 229, 255, 0.2);
+        user-select: none; cursor: ew-resize;
       }
-      .stage img { width: 100%; display: block; border-radius: 10px; }
-      .lens {
-        position: absolute; width: 210px; height: 210px; border-radius: 50%;
-        border: 2.5px solid #00E5FF;
-        box-shadow: 0 0 24px rgba(0, 229, 255, 0.65), inset 0 0 18px rgba(0,0,0,0.45);
-        pointer-events: none; display: none; background-repeat: no-repeat;
+      .stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+      .cad-layer { position: absolute; inset: 0; clip-path: inset(0 50% 0 0); }
+      .laser-line {
+        position: absolute; top: 0; bottom: 0; left: 50%; width: 2px;
+        background: #00E5FF; box-shadow: 0 0 12px #00E5FF, 0 0 28px rgba(0, 229, 255, 0.9);
+        pointer-events: none; transform: translateX(-1px);
+      }
+      .laser-handle {
+        position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        width: 40px; height: 40px; border-radius: 50%;
+        background: rgba(6, 10, 20, 0.88); border: 2px solid #00E5FF;
+        box-shadow: 0 0 18px rgba(0, 229, 255, 0.7);
+        display: flex; align-items: center; justify-content: center;
+        color: #00E5FF; font-weight: 800; font-size: 14px; pointer-events: none;
+      }
+      .corner-tag {
+        position: absolute; top: 12px; padding: 5px 11px; border-radius: 8px;
+        font-family: monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+        backdrop-filter: blur(8px); pointer-events: none;
+      }
+      .tag-left { left: 12px; background: rgba(0, 229, 255, 0.16); border: 1px solid rgba(0, 229, 255, 0.45); color: #CFFAFE; }
+      .tag-right { right: 12px; background: rgba(16, 185, 129, 0.18); border: 1px solid rgba(16, 185, 129, 0.45); color: #D1FAE5; }
+      .hud-footer {
+        position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+        background: rgba(6, 10, 20, 0.78); border: 1px solid rgba(148, 163, 184, 0.25);
+        border-radius: 999px; padding: 4px 14px; font-family: monospace; font-size: 11px; color: #CBD5E1; pointer-events: none;
       }
     </style>
     </head>
     <body>
+      <div class="scanner-card">
+        <div class="toolbar">
+          <div class="tb-left">
+            <span class="tb-title">⚡ X-RAY DIGITAL TWIN COMPARATOR</span>
+            <span class="tb-sub">__IMG_NAME__ • __VERDICT__</span>
+          </div>
+          <div class="controls">
+            <button id="sweepBtn" class="btn active">❚❚ PAUSE LASER SCAN</button>
+            <button id="centerBtn" class="btn">50 / 50 SPLIT</button>
+            <div class="slider-wrap">
+              <span>X-RAY BLEND</span>
+              <input id="opacitySlider" type="range" min="0" max="100" value="100" />
+              <span id="opVal">100%</span>
+            </div>
+          </div>
+        </div>
+        <div id="stage" class="stage">
+          <img src="data:image/jpeg;base64,__REAL_B64__" alt="Real Inspection Overlay" />
+          <div id="cadLayer" class="cad-layer">
+            <img id="cadImg" src="data:image/jpeg;base64,__CAD_B64__" alt="CAD Blueprint" />
+          </div>
+          <div id="laserLine" class="laser-line"></div>
+          <div id="laserHandle" class="laser-handle">↔</div>
+          <div class="corner-tag tag-left">CAD DIGITAL TWIN</div>
+          <div class="corner-tag tag-right">REAL QA OVERLAY</div>
+          <div class="hud-footer">Drag anywhere across the frame or toggle Auto Laser Scan</div>
+        </div>
+      </div>
+      <script>
+        const stage = document.getElementById('stage');
+        const cadLayer = document.getElementById('cadLayer');
+        const cadImg = document.getElementById('cadImg');
+        const laserLine = document.getElementById('laserLine');
+        const laserHandle = document.getElementById('laserHandle');
+        const sweepBtn = document.getElementById('sweepBtn');
+        const centerBtn = document.getElementById('centerBtn');
+        const opacitySlider = document.getElementById('opacitySlider');
+        const opVal = document.getElementById('opVal');
+
+        let pct = 50, sweeping = true, dir = 0.42, dragging = false;
+
+        function setSplit(p) {
+          pct = Math.max(2, Math.min(98, p));
+          cadLayer.style.clipPath = `inset(0 ${100 - pct}% 0 0)`;
+          laserLine.style.left = `${pct}%`;
+          laserHandle.style.left = `${pct}%`;
+        }
+        function animate() {
+          if (sweeping && !dragging) {
+            pct += dir;
+            if (pct >= 92) { pct = 92; dir = -Math.abs(dir); }
+            if (pct <= 8)  { pct = 8;  dir =  Math.abs(dir); }
+            setSplit(pct);
+          }
+          requestAnimationFrame(animate);
+        }
+        requestAnimationFrame(animate);
+
+        function updateFromEvent(e) {
+          const rect = stage.getBoundingClientRect();
+          const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+          setSplit(((clientX - rect.left) / rect.width) * 100);
+        }
+        stage.addEventListener('mousedown', (e) => { dragging = true; sweeping = false; sweepBtn.classList.remove('active'); sweepBtn.textContent = '▶ AUTO LASER SCAN'; updateFromEvent(e); });
+        window.addEventListener('mousemove', (e) => { if (dragging) updateFromEvent(e); });
+        window.addEventListener('mouseup', () => { dragging = false; });
+        stage.addEventListener('touchstart', (e) => { dragging = true; sweeping = false; sweepBtn.classList.remove('active'); updateFromEvent(e); }, {passive: true});
+        window.addEventListener('touchmove', (e) => { if (dragging) updateFromEvent(e); }, {passive: true});
+        window.addEventListener('touchend', () => { dragging = false; });
+
+        sweepBtn.addEventListener('click', () => {
+          sweeping = !sweeping;
+          sweepBtn.classList.toggle('active', sweeping);
+          sweepBtn.textContent = sweeping ? '❚❚ PAUSE LASER SCAN' : '▶ AUTO LASER SCAN';
+        });
+        centerBtn.addEventListener('click', () => {
+          sweeping = false; sweepBtn.classList.remove('active'); sweepBtn.textContent = '▶ AUTO LASER SCAN'; setSplit(50);
+        });
+        opacitySlider.addEventListener('input', () => {
+          const v = opacitySlider.value; cadImg.style.opacity = (v / 100).toString(); opVal.textContent = `${v}%`;
+        });
+      </script>
+    </body>
+    </html>
+    """
+    rendered = (
+        template
+        .replace("__CAD_B64__", cad_b64)
+        .replace("__REAL_B64__", real_b64)
+        .replace("__IMG_NAME__", html.escape(image_name))
+        .replace("__VERDICT__", html.escape(verdict))
+    )
+    components.html(rendered, height=585, scrolling=False)
+
+
+def render_magnifier_viewer(panel_b64: str, title: str, verdict: str) -> None:
+    """Interactive HTML5 2.6x loupe magnifier over the 300-DPI 3-panel executive report."""
+    template = """
+    <!DOCTYPE html>
+    <html><head><style>
+      * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, sans-serif; }
+      body { background: transparent; color: #E6EEF8; overflow: hidden; }
+      .frame { background: linear-gradient(145deg, rgba(13, 21, 38, 0.92), rgba(7, 11, 22, 0.96)); border: 1px solid rgba(0, 229, 255, 0.28); border-radius: 16px; padding: 12px 14px 14px 14px; }
+      .bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1px solid rgba(148, 163, 184, 0.16); }
+      .bar-title { font-family: monospace; font-size: 12.5px; font-weight: 700; color: #00E5FF; letter-spacing: 0.08em; }
+      .bar-hint { font-size: 11.5px; color: #94A3B8; font-family: monospace; }
+      .stage { position: relative; width: 100%; border-radius: 10px; overflow: hidden; cursor: crosshair; background: #0B1120; border: 1px solid rgba(0, 229, 255, 0.2); }
+      .stage img { width: 100%; display: block; border-radius: 10px; }
+      .lens { position: absolute; width: 210px; height: 210px; border-radius: 50%; border: 2.5px solid #00E5FF; box-shadow: 0 0 24px rgba(0, 229, 255, 0.65), inset 0 0 18px rgba(0,0,0,0.45); pointer-events: none; display: none; background-repeat: no-repeat; }
+    </style></head><body>
       <div class="frame">
         <div class="bar">
-          <span class="bar-title">🔍 INTERACTIVE 300-DPI EXECUTIVE INSPECTION PANEL — __TITLE__ (__VERDICT__)</span>
+          <span class="bar-title">🔍 PUBLICATION-GRADE 300-DPI 3-PANEL QA REPORT — __TITLE__ (__VERDICT__)</span>
           <span class="bar-hint">Hover anywhere on image to activate 2.6× Forensic Zoom Loupe</span>
         </div>
         <div id="stage" class="stage">
@@ -315,15 +464,9 @@ def render_magnifier_viewer(panel_b64: str, title: str, verdict: str) -> None:
         </div>
       </div>
       <script>
-        const stage = document.getElementById('stage');
-        const img = document.getElementById('img');
-        const lens = document.getElementById('lens');
-        const zoom = 2.6;
-
+        const stage = document.getElementById('stage'), img = document.getElementById('img'), lens = document.getElementById('lens'), zoom = 2.6;
         stage.addEventListener('mousemove', (e) => {
-          const rect = img.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
+          const rect = img.getBoundingClientRect(), x = e.clientX - rect.left, y = e.clientY - rect.top;
           if (x < 0 || y < 0 || x > rect.width || y > rect.height) { lens.style.display = 'none'; return; }
           lens.style.display = 'block';
           lens.style.left = (x - lens.offsetWidth / 2) + 'px';
@@ -334,8 +477,7 @@ def render_magnifier_viewer(panel_b64: str, title: str, verdict: str) -> None:
         });
         stage.addEventListener('mouseleave', () => { lens.style.display = 'none'; });
       </script>
-    </body>
-    </html>
+    </body></html>
     """
     rendered = (
         template
@@ -570,7 +712,7 @@ def main() -> None:
     catalog = discover_reports()
 
     if not catalog:
-        st.error("No precomputed reports found in `outputs/`. Run `python run_inspection.py` and push `outputs/` to GitHub.")
+        st.error("No precomputed reports found in `outputs/`.")
         return
 
     with st.sidebar:
@@ -591,7 +733,7 @@ def main() -> None:
 
         st.markdown("---")
         st.markdown("### Live Decision Thresholds")
-        st.caption("Recalculates PASS/FAIL verdicts, KPIs, and waterfall bands in real time.")
+        st.caption("Recalculates PASS/FAIL verdicts, KPIs, SVG gauges, and waterfall bands in real time.")
         present_min = st.slider("PRESENT ≥", 0.30, 0.85, 0.56, 0.01)
         absent_max = st.slider("ABSENT ≤", 0.15, 0.70, min(0.42, present_min - 0.02), 0.01)
 
@@ -601,7 +743,7 @@ def main() -> None:
             <div style="font-family:'JetBrains Mono',monospace;font-size:0.73rem;color:#94A3B8;line-height:1.7;">
               <b>RUNTIME MODE</b><br/>
               Cloud Telemetry Explorer<br/>
-              <span style="color:#64748B;">For live local DINOv2 + SAM 2.1 inference &amp; X-Ray Scanner, run <code style="color:#00E5FF;">streamlit run app.py</code></span>
+              <span style="color:#64748B;">For live local DINOv2 + SAM 2.1 inference, run <code style="color:#00E5FF;">streamlit run app.py</code></span>
             </div>
             """,
             unsafe_allow_html=True,
@@ -716,18 +858,26 @@ def main() -> None:
     )
 
     # --- Tabs ---
-    tab_panel, tab_gauges, tab_waterfall, tab_ps2 = st.tabs([
-        "🔍 3-Panel Executive Report & Loupe",
+    tab_xray, tab_gauges, tab_waterfall, tab_ps2 = st.tabs([
+        "⚡ X-Ray Scanner & Executive Panel",
         "🔬 Per-Part Signal Gauges",
         "📊 Confidence Waterfall & Ledger",
         "🏗️ PS2: 3D Metrology Architecture",
     ])
 
-    with tab_panel:
+    with tab_xray:
+        if entry["xray_cad"].exists() and entry["xray_real"].exists():
+            render_interactive_xray_scanner(
+                cad_b64=load_file_b64(str(entry["xray_cad"])),
+                real_b64=load_file_b64(str(entry["xray_real"])),
+                image_name=f"{selected_case} / {selected_stem}",
+                verdict=summary["overall_status"],
+            )
+
         panel_path = entry["panel"]
         if panel_path.exists():
             render_magnifier_viewer(
-                panel_b64=load_image_b64(str(panel_path)),
+                panel_b64=load_file_b64(str(panel_path)),
                 title=f"{selected_case} / {selected_stem}",
                 verdict=summary["overall_status"],
             )
@@ -746,8 +896,6 @@ def main() -> None:
                 mime="application/json",
                 use_container_width=True,
             )
-        else:
-            st.warning(f"Panel screenshot not found at `{panel_path}`.")
 
     with tab_gauges:
         inspected = sorted(
